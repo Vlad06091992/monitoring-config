@@ -36,3 +36,6 @@ networks:
   kafka-network:
     external: true
     name: todolist-monorepo_kafka-network
+
+volumes:
+  prometheus_data:
