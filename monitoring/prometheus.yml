@@ -16,6 +16,6 @@ scrape_configs:
       - targets: ['task-tracker-summarization-server:3000']   # имя сервиса в docker-сети
 
   - job_name: 'task-tracker-backend'
-    metrics_path: '/actuator/prometheus'
+    metrics_path: '/api/actuator/prometheus'
     static_configs:
         - targets: [ 'task-tracker-backend:8080' ]
