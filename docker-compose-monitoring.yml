@@ -58,7 +58,7 @@ services:
    command: -config.file=/etc/loki/local-config.yaml
    restart: unless-stopped
    networks:
-     - app-network
+     - task-tracker-network
 
  promtail:
    image: grafana/promtail:latest
@@ -71,7 +71,7 @@ services:
    privileged: true
    restart: unless-stopped
    networks:
-     - app-network
+     - task-tracker-network
 
 networks:
   task-tracker-network:
