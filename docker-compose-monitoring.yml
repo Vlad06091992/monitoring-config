@@ -15,7 +15,7 @@ services:
     - '--collector.filesystem.mount-points-exclude=^/(sys|proc|dev|host|etc)($$|/)'
   restart: unless-stopped
   networks:
-    - kafka-network
+    - task-tracker-network
 
  prometheus:
    image: prom/prometheus:latest
@@ -30,7 +30,7 @@ services:
      - '--storage.tsdb.retention.time=15d'   # хранить данные 15 дней
    restart: unless-stopped
    networks:
-     - kafka-network
+     - task-tracker-network
  grafana:
    image: grafana/grafana:latest
    container_name: grafana
@@ -46,12 +46,12 @@ services:
      - prometheus
    restart: unless-stopped
    networks:
-     - kafka-network
+     - task-tracker-network
 
 networks:
-  kafka-network:
+  task-tracker-network:
     external: true
-    name: todolist-monorepo_kafka-network
+    name: todolist-monorepo_task-tracker-network
 
 volumes:
   prometheus_data:
