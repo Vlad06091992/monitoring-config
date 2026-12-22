@@ -72,6 +72,17 @@ services:
    restart: unless-stopped
    networks:
      - task-tracker-network
+ portainer:
+   image: portainer/portainer-ce:latest
+   container_name: portainer
+   ports:
+     - "127.0.0.1:9030:9000"
+   volumes:
+     - /var/run/docker.sock:/var/run/docker.sock
+     - portainer_data:/data
+   restart: unless-stopped
+   networks:
+     - task-tracker-network
 
 networks:
   task-tracker-network:
@@ -82,3 +93,4 @@ volumes:
   prometheus_data:
   grafana_data:
   loki_data:
+  portainer_data:
